@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagle — AI 육아일기</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    '#fdfaf5',  // White — 기본 배경
+            peach:    '#f5e2c1',  // Neutral-100 — 연한 배경
+            primary:  '#e6c08d',  // Primary — 카드, 브랜드 영역
+            apricot:  '#cb6f2c',  // Secondary — 버튼, CTA, 강조
+            dark:     '#2d1f0e',  // Neutral-900 — 본문 텍스트
+            accent:   '#94330b',  // Dark — 헤딩, 강조 텍스트, 링크
+          },
+          fontFamily: {
+            serif: ['Jua', 'sans-serif'],
+            sans:  ['Pretendard', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Tally embed script -->
+  <script async src="https://tally.so/widgets/embed.js"></script>
+
+  <style>
+    body { font-family: 'Pretendard', sans-serif; background-color: #fdfaf5; color: #2d1f0e; }
+  </style>
+</head>
+<body>
+  <!-- Brand header (top-left) -->
+  <header class="absolute top-0 left-0 z-10 px-6 pt-6 md:px-10 md:pt-8">
+    <p class="leading-tight">
+      <span class="font-serif font-bold text-accent text-xl">Bagle</span>
+      <span class="font-sans text-xs md:text-sm text-dark/60 ml-2">- 사진만 찍으면 글이 되는, 우리 아이의 AI 성장 일기</span>
+    </p>
+  </header>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 bg-cream">
+    <h1 class="font-serif text-4xl md:text-6xl font-bold text-accent mb-6" style="line-height: 1.4;">
+      육아하느라 바쁘시죠?<br />사진만 찍으세요.<br />일기는 저희가 대신 써드려요
+    </h1>
+    <p class="font-sans text-lg md:text-xl text-dark/70 mb-10 whitespace-nowrap">
+      사진과 간단한 소감을 남기면, 육아 일기를 멋지게 써드립니다.
+    </p>
+    <button
+      data-tally-open="J9oKjR"
+      data-tally-layout="modal"
+      data-tally-emoji-text="👋"
+      data-tally-emoji-animation="wave"
+      class="bg-apricot text-white font-sans font-semibold text-lg px-8 py-4 rounded-full shadow-md hover:opacity-90 transition-opacity">
+      사전등록하기
+    </button>
+    <p class="mt-6 text-sm text-dark/40 font-sans">지금 <span id="counter">0</span>명이 기다리고 있어요 ✨</p>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="py-20 px-6 bg-cream">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-accent mb-4">
+        오늘도 육아일기 밀렸나요?
+      </h2>
+      <p class="font-sans text-dark/60 mb-12">많은 부모님들이 이런 이유로 포기하더라고요</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="text-4xl mb-3">📷</div>
+          <p class="font-sans font-semibold text-dark">바빠서 매일 못 써요</p>
+          <p class="font-sans text-sm text-dark/50 mt-2">퇴근하면 아이 재우기 바빠서</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="text-4xl mb-3">✏️</div>
+          <p class="font-sans font-semibold text-dark">뭘 써야 할지 모르겠어요</p>
+          <p class="font-sans text-sm text-dark/50 mt-2">막상 앉으면 머릿속이 하얘져요</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="text-4xl mb-3">😔</div>
+          <p class="font-sans font-semibold text-dark">쓰다가 결국 포기했어요</p>
+          <p class="font-sans text-sm text-dark/50 mt-2">3일 쓰고 한 달 공백이 생겨요</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="py-20 px-6 bg-cream text-center">
+    <div class="max-w-xl mx-auto">
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-accent mb-6">
+        사진 몇 장, 간단한 편집이면 충분해요
+      </h2>
+      <p class="font-sans text-dark/60 text-lg leading-relaxed">
+        AI가 사진을 읽고 아이의 하루를 일기로 완성해드려요.<br />
+        부모는 읽고 다듬기만 하면 됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-20 px-6 bg-cream">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-serif text-3xl font-bold text-accent text-center mb-12">이렇게 쓰면 돼요</h2>
+      <div class="flex flex-col gap-8 items-stretch">
+
+        <!-- Step 1 -->
+        <div class="bg-peach rounded-3xl px-10 py-12 flex flex-col items-center gap-10 text-center">
+          <div class="flex-shrink-0 w-[420px]">
+            <div class="flex gap-2 items-stretch">
+              <!-- Big detailed Phone 1 -->
+              <div class="flex-1 bg-cream border border-dark/15 rounded-xl p-3 space-y-2">
+                <p class="text-[11px] text-accent text-center font-semibold">6월 3일 수요일</p>
+                <div class="aspect-[4/3] bg-primary/40 rounded-md flex items-center justify-center">
+                  <img src="images/baby-pictogram.png" alt="아기 픽토그램" class="h-20 object-contain" />
+                </div>
+                <div>
+                  <p class="text-[10px] text-dark/60 mb-1">감정 추가하기</p>
+                  <div class="bg-white border border-dark/10 rounded p-1.5 flex flex-wrap gap-1">
+                    <span class="bg-apricot text-white text-[9px] px-2 py-0.5 rounded-full">뿌듯 ×</span>
+                    <span class="bg-apricot text-white text-[9px] px-2 py-0.5 rounded-full">감격 ×</span>
+                    <span class="bg-white text-dark/50 text-[9px] px-2 py-0.5 rounded-full border border-dark/15">기쁨 +</span>
+                    <span class="bg-white text-dark/50 text-[9px] px-2 py-0.5 rounded-full border border-dark/15">설렘 +</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-[10px] text-dark/60 mb-1">메모(선택)</p>
+                  <div class="bg-white border border-dark/10 rounded p-2 text-[10px] text-dark/80 leading-snug">
+                    아이가 오늘 처음으로 걸었다!
+                  </div>
+                </div>
+                <div class="bg-apricot text-white text-[10px] font-semibold text-center py-1.5 rounded">다음으로</div>
+              </div>
+
+              <!-- arrow cut1 → cut2 -->
+              <div class="flex items-center text-apricot text-base flex-shrink-0">→</div>
+
+              <!-- Right column: 3 mini phones with same structure (empty) -->
+              <div class="flex flex-col gap-1 w-[95px]">
+                <!-- Mini Phone 2 -->
+                <div class="flex-1 bg-cream border border-dark/15 rounded-md p-1.5 flex flex-col gap-1">
+                  <div class="h-1 bg-accent/30 rounded mx-auto w-1/3"></div>
+                  <div class="bg-[#e8c598] rounded-sm flex-1 min-h-[28px]"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="bg-apricot text-white text-[7px] font-semibold text-center py-0.5 rounded">다음으로</div>
+                </div>
+                <div class="flex justify-center text-apricot text-xs leading-none">↓</div>
+                <!-- Mini Phone 3 -->
+                <div class="flex-1 bg-cream border border-dark/15 rounded-md p-1.5 flex flex-col gap-1">
+                  <div class="h-1 bg-accent/30 rounded mx-auto w-1/3"></div>
+                  <div class="bg-[#c89878] rounded-sm flex-1 min-h-[28px]"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="bg-apricot text-white text-[7px] font-semibold text-center py-0.5 rounded">다음으로</div>
+                </div>
+                <div class="flex justify-center text-apricot text-xs leading-none">↓</div>
+                <!-- Mini Phone 4 -->
+                <div class="flex-1 bg-cream border border-dark/15 rounded-md p-1.5 flex flex-col gap-1">
+                  <div class="h-1 bg-accent/30 rounded mx-auto w-1/3"></div>
+                  <div class="bg-[#f0d8b4] rounded-sm flex-1 min-h-[28px]"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="h-2.5 bg-white border border-dark/10 rounded"></div>
+                  <div class="bg-apricot text-white text-[7px] font-semibold text-center py-0.5 rounded">일기 생성</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1">
+            <p class="font-sans font-semibold text-accent text-xl mb-3">사진마다 감정·메모 더하기</p>
+            <p class="font-sans text-base text-dark/60 leading-relaxed">사진을 추가하면 AI가 연상되는 감정을 보여줘요. 원하는 감정을 선택하고, 추가하고 싶은 내용을 적어요.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center text-apricot text-3xl">↓</div>
+
+        <!-- Step 3 -->
+        <div class="bg-peach rounded-3xl px-10 py-12 flex flex-col items-center gap-10 text-center">
+          <div class="flex-shrink-0">
+            <!-- Phone-shaped result mockup -->
+            <div class="bg-cream border border-dark/15 rounded-3xl p-4 w-[280px]">
+              <p class="text-[13px] text-accent text-center font-semibold mb-3">6월 3일 수요일</p>
+
+              <!-- Photo carousel — center active (baby), prev/next as thumbs, arrows -->
+              <div class="relative flex items-center justify-center gap-2 mb-3 px-2">
+                <!-- Left chevron -->
+                <button aria-label="이전 사진" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 bg-white/80 rounded-full shadow flex items-center justify-center text-accent text-sm font-bold">‹</button>
+
+                <!-- Previous thumbnail — same height as center, cut 2 color -->
+                <div class="w-[50px] h-[195px] bg-[#e8c598] rounded-md flex-shrink-0 opacity-70"></div>
+
+                <!-- Active center photo — baby, phone screen ratio -->
+                <div class="w-[110px] h-[195px] bg-primary/40 rounded-xl flex-shrink-0 shadow-md ring-2 ring-accent/10 flex items-center justify-center">
+                  <img src="images/baby-pictogram.png" alt="아기 픽토그램" class="h-20 object-contain" />
+                </div>
+
+                <!-- Next thumbnail — same height as center, cut 3 color -->
+                <div class="w-[50px] h-[195px] bg-[#c89878] rounded-md flex-shrink-0 opacity-70"></div>
+
+                <!-- Right chevron -->
+                <button aria-label="다음 사진" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 bg-white/80 rounded-full shadow flex items-center justify-center text-accent text-sm font-bold">›</button>
+              </div>
+
+              <!-- Pagination dots — first photo (baby) active -->
+              <div class="flex justify-center gap-1.5 mb-4">
+                <div class="w-5 h-1.5 bg-accent rounded-full"></div>
+                <div class="w-1.5 h-1.5 bg-dark/20 rounded-full"></div>
+                <div class="w-1.5 h-1.5 bg-dark/20 rounded-full"></div>
+                <div class="w-1.5 h-1.5 bg-dark/20 rounded-full"></div>
+              </div>
+
+              <!-- Diary content — tall -->
+              <div class="bg-peach/40 rounded-xl p-4 min-h-[280px]">
+                <p class="font-sans text-[12px] text-dark/85 leading-relaxed mb-3">
+                  오늘 아기가 처음으로 걸었다. 아이 친구들은 벌써 걸음마를 시작해서, 걱정 많이 했었는데 너무나도 감격스러웠다. 그동안 아이가 걷게 하기 위해 노력했던 순간들이 헛되지 않았구나 생각이 들며 뿌듯했다.
+                </p>
+                <div class="space-y-1.5">
+                  <div class="h-1.5 bg-dark/15 rounded w-full"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-11/12"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-5/6"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-full"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-4/5"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-2/3"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-3/4"></div>
+                  <div class="h-1.5 bg-dark/15 rounded w-1/2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1">
+            <p class="font-sans font-semibold text-accent text-xl mb-3">AI가 그림일기 완성</p>
+            <p class="font-sans text-base text-dark/60 leading-relaxed">사진은 가로 슬라이드로 넘겨보고 아래엔 AI가 써준 그림일기가 펼쳐져요</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (브랜드 멘트 + 사전등록) -->
+  <section id="cta" class="py-24 px-6 bg-cream text-center">
+    <div class="max-w-md mx-auto">
+      <p class="text-apricot font-sans font-semibold text-sm tracking-widest uppercase mb-4">Bagle</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-accent leading-snug mb-6">
+        사진을 찍는 것 만으로,<br/>
+        온가족이 평생 볼 수 있는<br/>
+        일기를 만들어 드립니다
+      </h2>
+      <p class="font-sans text-dark/70 mb-8">베타 출시 시 가장 먼저 알려드릴게요</p>
+      <button
+        data-tally-open="J9oKjR"
+        data-tally-layout="modal"
+        data-tally-emoji-text="👋"
+        data-tally-emoji-animation="wave"
+        class="bg-apricot text-white font-sans font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:opacity-90 transition-opacity">
+        사전등록하기
+      </button>
+      <p class="mt-6 text-sm text-dark/50 font-sans">지금 <span id="counter-bottom">0</span>명이 기다리고 있어요 ✨</p>
+      <p class="mt-3 text-xs text-dark/40 font-sans">출시 알림 목적으로만 사용됩니다</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 px-6 bg-cream" x-data>
+    <div class="max-w-xl mx-auto">
+      <h2 class="font-serif text-3xl font-bold text-accent text-center mb-10">자주 묻는 질문</h2>
+      <div class="space-y-4">
+
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden"
+             x-data="{ open: false }">
+          <button @click="open = !open"
+                  class="w-full text-left px-6 py-5 font-sans font-semibold text-dark flex justify-between items-center">
+            무료인가요?
+            <span x-text="open ? '−' : '+'" class="text-apricot text-xl"></span>
+          </button>
+          <div x-show="open" class="px-6 pb-5 font-sans text-dark/60 text-sm leading-relaxed">
+            베타 기간에는 무료로 제공할 예정입니다. 정식 출시 후 요금제가 생기더라도 사전등록자에게는 특별 혜택을 드립니다.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden"
+             x-data="{ open: false }">
+          <button @click="open = !open"
+                  class="w-full text-left px-6 py-5 font-sans font-semibold text-dark flex justify-between items-center">
+            사진은 안전하게 보관되나요?
+            <span x-text="open ? '−' : '+'" class="text-apricot text-xl"></span>
+          </button>
+          <div x-show="open" class="px-6 pb-5 font-sans text-dark/60 text-sm leading-relaxed">
+            일기 생성 후 서버에 사진을 저장하지 않습니다. 개인정보 보호를 최우선으로 설계하고 있습니다.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden"
+             x-data="{ open: false }">
+          <button @click="open = !open"
+                  class="w-full text-left px-6 py-5 font-sans font-semibold text-dark flex justify-between items-center">
+            언제 출시되나요?
+            <span x-text="open ? '−' : '+'" class="text-apricot text-xl"></span>
+          </button>
+          <div x-show="open" class="px-6 pb-5 font-sans text-dark/60 text-sm leading-relaxed">
+            현재 개발 중입니다. 사전등록하시면 출시 소식을 가장 먼저 받아보실 수 있어요.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-xs text-dark/30 font-sans bg-cream">
+    © 2026 Bagle · 낭만러너 김유정팀 · SW마에스트로 17기
+  </footer>
+</body>
+</html>
